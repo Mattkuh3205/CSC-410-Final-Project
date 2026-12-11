@@ -20,12 +20,18 @@ Proper setup of security groups for private and public internet access
 
 Explain what capability those resources provide and what the user would lose, or what would be difficult to provide locally, without them.
 -------------------------------------------------------------
-AWS EC2 instances
+AWS EC2 instances (public front end, private database backend, private vLLM backend)
 
-Private database and vLLM backends
+Capability provided: host front end, store admin/authentication logic, combining DB and vLLM together 
+
+What user would lose/difficult to provide locally without web services: user has no access to front end, running locally is difficult.
+
 
 Security groups and networking
 
+Capability provided: Separates traffic from front end to the public internet, while isolating backend, away from the public internet. 
+
+What a user would lose/difficult to provide locally without web services: open access to every port, exposes backend, causes security issues.
 
 
 # Practice quiz builder. 
