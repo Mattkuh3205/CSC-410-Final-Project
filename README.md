@@ -14,7 +14,7 @@ List the cloud resources your workflow depends on.
 ---------------------------------------------------------------------------------
 AWS EC2 instances running the web frontend, database backend, and vLLM backend
 Private database and vLLM backends
-Proper setup of security groups for private and public internet access
+Proper setup of security groups for private and public internet access.
 
 Explain what capability those resources provide and what the user would lose, or what would be difficult to provide locally, without them.
 -------------------------------------------------------------
