@@ -10,3 +10,11 @@ List the cloud resources your workflow depends on.
 
 Explain what capability those resources provide and what the user would lose, or what would be difficult to provide locally, without them.
 
+# Practice quiz builder. 
+Main project idea
+
+A user uploads a lesson from a computer science class. 
+
+The model drafts practice questions with an answer and a supporting passage for each. 
+
+The user reviews the questions and saves a quiz for a future session.
