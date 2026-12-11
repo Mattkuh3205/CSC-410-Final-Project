@@ -12,8 +12,8 @@ The user uploads textbook sections, class notes, and their own notes to the AI, 
 
 List the cloud resources your workflow depends on. 
 ---------------------------------------------------------------------------------
--AWS EC2 instances running the web frontend, database backend, and vLLM backend
--Private database and vLLM backends
+-m AWS EC2 instances running the web frontend, database backend, and vLLM backend
+-m Private database and vLLM backends
 -Proper setup of security groups for private and public internet access
 
 Explain what capability those resources provide and what the user would lose, or what would be difficult to provide locally, without them.
