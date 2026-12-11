@@ -21,7 +21,9 @@ Proper setup of security groups for private and public internet access
 Explain what capability those resources provide and what the user would lose, or what would be difficult to provide locally, without them.
 -------------------------------------------------------------
 AWS EC2 instances
+
 Private database and vLLM backends
+
 Security groups and networking
 
 
