@@ -1,7 +1,7 @@
 # CSC-410-Final-Project
 
-Start your repository README with a short proposal. 
-
+Proposal
+-
 Describe your user, what they are trying to do, and what makes that difficult today. 
 -----------------------------------------------------
 User is an engineering student in college trying to find a reliable AI quiz builder, but because of the complexity of the content, AI often produces wrong answers. What makes it difficult is the lack of resources for creating relevant engineering problems through an agent. 
