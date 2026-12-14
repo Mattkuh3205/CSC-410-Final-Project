@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice Quiz Builder</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --success: #15803d;
+      --success-soft: #f0fdf4;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 2rem auto;
+      padding: 0 1.25rem 3rem;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.4rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .topbar p {
+      margin: 0.15rem 0 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .user-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 0.35rem;
+      font-size: 1.1rem;
+    }
+
+    .card-sub {
+      margin: 0 0 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .row {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+    }
+
+    input:focus, textarea:focus {
+      outline: 2px solid #bfdbfe;
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    input { flex: 1 1 200px; }
+
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      padding: 0.58rem 1rem;
+      cursor: pointer;
+      background: var(--primary);
+      color: #ffffff;
+      transition: background 0.15s ease;
+    }
+
+    button:hover { background: var(--primary-hover); }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    button.secondary {
+      background: var(--surface-soft);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.secondary:hover { background: #e2e8f0; }
+
+    button.danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      padding: 0.38rem 0.75rem;
+      font-size: 0.85rem;
+    }
+    button.danger:hover { background: #fee2e2; }
+
+    .banner {
+      display: none;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 1.25rem;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .banner.error {
+      display: block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+    }
+
+    .banner.success {
+      display: block;
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
+    }
+
+    .user-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0.85rem;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-top: 0.5rem;
+    }
+
+    .output-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin: 0;
+    }
+
+    .quiz-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      margin-top: 0.85rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .quiz-meta span { color: var(--muted); font-size: 0.82rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>Practice Quiz Builder</h1>
+        <p>Generate CS practice questions with answers and supporting passages</p>
+      </div>
+      <div id="userControls" class="user-pill" style="display:none;">
+        <span>Signed in as <strong id="whoAmI"></strong></span>
+        <span id="myRole" class="badge"></span>
+        <button class="secondary" onclick="logout()">Log Out</button>
+      </div>
+    </header>
+
+    <div id="banner" class="banner"></div>
+
+    <!-- Sign In Block -->
+    <section id="authSection" class="card">
+      <h2>Sign In</h2>
+      <p class="card-sub">Enter your username and password to access your quizzes.</p>
+      <div class="row">
+        <input id="loginUser" placeholder="Username" autocomplete="username">
+        <input id="loginPass" type="password" placeholder="Password" autocomplete="current-password">
+        <button onclick="login()">Sign In</button>
+      </div>
+    </section>
+
+    <!-- Authenticated Workspace -->
+    <div id="appSection" style="display:none;">
+
+      <!-- Admin User Management Block -->
+      <section id="adminSection" class="card" style="display:none;">
+        <h2>Admin: User Management</h2>
+        <p class="card-sub">Create or delete regular user accounts.</p>
+        <div class="row" style="margin-bottom:0.85rem;">
+          <input id="newUserName" placeholder="New regular username">
+          <input id="newUserPass" type="password" placeholder="New regular password">
+          <button onclick="createUser()">Create User</button>
+        </div>
+        <div id="userList"></div>
+      </section>
+
+      <!-- Generate Quiz Block -->
+      <section class="card">
+        <h2>Create a Practice Quiz</h2>
+        <p class="card-sub">Paste a computer science lesson or enter a topic. The model will draft questions, answers, and supporting passages.</p>
+        <textarea id="lessonInput" placeholder="Example: TCP three-way handshake and reliable data transfer..."></textarea>
+        <div class="row">
+          <button id="genBtn" onclick="generateQuiz()">Generate &amp; Save Quiz</button>
+        </div>
+      </section>
+
+      <!-- Latest Output Block -->
+      <section class="card">
+        <h2>Latest Generated Quiz</h2>
+        <pre id="latestQuiz" class="output-box">No quiz generated yet in this session.</pre>
+      </section>
+
+      <!-- Saved Quizzes Block -->
+      <section class="card">
+        <h2>My Saved Quizzes</h2>
+        <p class="card-sub">Only quizzes saved under your account are shown here.</p>
+        <div id="savedQuizzes"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <script>
+    function showBanner(msg, type = "error") {
+      const el = document.getElementById("banner");
+      if (!msg) {
+        el.className = "banner";
+        el.textContent = "";
+        return;
+      }
+      el.className = `banner ${type}`;
+      el.textContent = msg;
+    }
+
+    async function refreshSession() {
+      showBanner("");
+      const res = await fetch("/api/me");
+      const data = await res.json();
+      const isAuthed = Boolean(data.authenticated);
+
+      document.getElementById("authSection").style.display = isAuthed ? "none" : "block";
+      document.getElementById("appSection").style.display = isAuthed ? "block" : "none";
+      document.getElementById("userControls").style.display = isAuthed ? "flex" : "none";
+
+      if (!isAuthed) return;
+
+      document.getElementById("whoAmI").textContent = data.user.username;
+      document.getElementById("myRole").textContent = data.user.role;
+      const isAdmin = data.user.role === "admin";
+      document.getElementById("adminSection").style.display = isAdmin ? "block" : "none";
+
+      if (isAdmin) await loadUsers();
+      await loadQuizzes();
+    }
+
+    async function login() {
+      showBanner("");
+      const username = document.getElementById("loginUser").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, password})
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showBanner(data.error || "Sign in failed.");
+        return;
+      }
+      document.getElementById("loginPass").value = "";
+      await refreshSession();
+    }
+
+    async function logout() {
+      await fetch("/api/logout", {method: "POST"});
+      document.getElementById("latestQuiz").textContent = "No quiz generated yet in this session.";
+      await refreshSession();
+      showBanner("You have been logged out.", "success");
+    }
+
+    async function loadUsers() {
+      const res = await fetch("/api/users");
+      const data = await res.json();
+      const el = document.getElementById("userList");
+      if (!res.ok) {
+        el.textContent = data.error || "";
+        return;
+      }
+      if (!data.users.length) {
+        el.innerHTML = `<p class="card-sub" style="margin:0;">No regular users created yet.</p>`;
+        return;
+      }
+      el.innerHTML = data.users.map(u => `
+        <div class="user-item">
+          <span><strong>${u.username}</strong> <span style="color:#64748b;">(ID #${u.id})</span></span>
+          <button class="danger" onclick="deleteUser(${u.id})">Delete</button>
+        </div>
+      `).join("");
+    }
+
+    async function createUser() {
+      showBanner("");
+      const username = document.getElementById("newUserName").value.trim();
+      const password = document.getElementById("newUserPass").value;
+      const res = await fetch("/api/users", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username, password})
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        showBanner(data.error || "Could not create user.");
+        return;
+      }
+      document.getElementById("newUserName").value = "";
+      document.getElementById("newUserPass").value = "";
+      showBanner(`Created regular user '${data.user.username}'.`, "success");
+      await loadUsers();
+    }
+
+    async function deleteUser(userId) {
+      showBanner("");
+      const res = await fetch(`/api/users/${userId}`, {method: "DELETE"});
+      const data = await res.json();
+      if (!res.ok) {
+        showBanner(data.error || "Could not delete user.");
+        return;
+      }
+      showBanner(`Deleted user '${data.deleted.username}'.`, "success");
+      await loadUsers();
+    }
+
+    async function generateQuiz() {
+      showBanner("");
+      const btn = document.getElementById("genBtn");
+      const lesson = document.getElementById("lessonInput").value.trim();
+      if (!lesson) {
+        showBanner("Please enter a CS topic or lesson first.");
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = "Generating...";
+      document.getElementById("latestQuiz").textContent = "Generating practice questions via vLLM...";
+      try {
+        const res = await fetch("/api/generate-quiz", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({lesson})
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner(data.error || "Failed to generate quiz.");
+          document.getElementById("latestQuiz").textContent = "Request failed.";
+          return;
+        }
+        document.getElementById("latestQuiz").textContent = data.quiz.content;
+        showBanner("Quiz generated and saved.", "success");
+        await loadQuizzes();
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Generate & Save Quiz";
+      }
+    }
+
+    async function loadQuizzes() {
+      const res = await fetch("/api/quizzes");
+      const data = await res.json();
+      const el = document.getElementById("savedQuizzes");
+      if (!res.ok) {
+        el.textContent = data.error || "Could not load quizzes.";
+        return;
+      }
+      if (!data.quizzes.length) {
+        el.innerHTML = `<p class="card-sub" style="margin:0;">No saved quizzes yet.</p>`;
+        return;
+      }
+      el.innerHTML = data.quizzes.map(q => `
+        <div class="quiz-item">
+          <div class="quiz-meta">
+            <strong>#${q.id} — ${q.title}</strong>
+          </div>
+          <pre class="output-box" style="background:#ffffff;">${q.content}</pre>
+        </div>
+      `).join("");
+    }
+
+    refreshSession();
+  </script>
+</body>
+</html>

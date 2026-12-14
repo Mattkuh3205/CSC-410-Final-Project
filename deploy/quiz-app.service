@@ -1,0 +1,14 @@
+[Unit]
+Description=Practice Quiz Builder Gunicorn Service
+After=network.target
+
+[Service]
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/opt/quiz-app
+EnvironmentFile=/opt/quiz-app/.env
+ExecStart=/opt/quiz-app/venv/bin/gunicorn --workers 2 --bind 127.0.0.1:5000 --timeout 120 app:app
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
