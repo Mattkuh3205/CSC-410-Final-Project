@@ -40,28 +40,44 @@ Architecture diagram
 
 Model Deployment, and congfiguration/setup Instructions
 ----
-• Instructions to deploy the model, configure the application, set up the initial admin account
-(include the exact command), and run the workflow. Identify required settings using placeholders for secrets. Include steps for shutting down any resources that incur charges.
-
 
 
 vLLM Deployment: connect to the vLLM-Server (172.31.10.205) and initialize the server, and start hosting the vLLM on port 8000. It specifically hosts QWEN-2.5
+commands:
+  vllm serve Qwen/Qwen2.5-0.5B-Instruct --host 0.0.0.0 --port 8000 - for connection to VLLM server
+
+  Ensure connectivity from web-app-server: curl http://172.31.10.205:8000/v1/models
 
 For security and access, ensure the vLLM-SG only allows inbound traffic on its port from the web app server. Finally, confirm everythings connected together from web app server
 
+Setting up the web app:
 Configuration application: install the various python dependencies through venv (virtual environment) and setup the environment without private credentials. Use below:
-env
 
-  FLASK_APP=app.py
-  SECRET_KEY=<YOUR_SECRET_KEY> --SECRET PLACE HOLDER
-  DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@172.31.2.60:5432/<DB_NAME>
-  VLLM_BASE_URL=[http://172.31.10.205:8000/v1](http://172.31.10.205:8000/v1)
-  VLLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct
+FLASK_APP=app.py
+FLASK_SECRET_KEY=<YOUR_FLASK_SECRET_KEY>
+DB_HOST=172.31.2.60
+DB_PORT=5432
+DB_NAME=<DB_NAME>
+DB_USER=<DB_USER>
+DB_PASSWORD=<DB_PASSWORD>
+VLLM_URL=http://172.31.10.205:8000
+VLLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct
+
+-----------------------
+
+cd /opt/quiz-app
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+
+-------------------------------
+
 
 
 Initial Admin account setup + workflow run
 --
 To setup the admin account initially, connect to web app server and get into the app directory and virtual environment, and run this command:
+
 ssh -o ServerAliveInterval=30 -i CSC-410-Final-Project-Key.pem ubuntu@3.147.103.64
 cd /opt/quiz-app
 source venv/bin/activate
@@ -96,3 +112,6 @@ For this project, one of the design decisions I decided to choose was not to use
 
 AI Tool disclosure
 --
+AI was used in this project to create the boilerplate code for the front end GUI, and app.py, which is the backend API. The backend API essentially connects the frontend and DB server, and the data with it. Namely, it helps with and stores session security, differentiates between users (regular vs admin) and generating/saving quizzes generated. The backend API did require a LOT of manual coding though, even with boiler plate. I used some of what we learned in class for this part. The other "code" to address that AI helped with was quiz app service, and nginx. I wanted to implement these within this project, and I prompted the AI to first teach what I needed, then I created the code from what I learned, and filled in what I needed.
+
+
