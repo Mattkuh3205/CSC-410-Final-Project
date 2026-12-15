@@ -1,3 +1,7 @@
+#AI Disclosure: With this file, app.py, its main goal acts as the backend API for the project. It deals with all the user and admin logic, for creation of accounts, API requests, and connecting the UI to
+#the database amd VLLM servers. For this program, the boiler plate was created using AI, with some modifications and comments made for each section. Code was also inspired by previous projects for this class
+#ALL CODE WAS REVIEWED
+
 import os
 import getpass
 import click
@@ -37,13 +41,13 @@ def create_admin_command():
 
             username = input("Admin username: ").strip()
             if not username:
-                click.echo("Username cannot be empty.")
+                click.echo("Error: Username cannot be empty.")
                 return
 
             password = getpass.getpass("Admin password: ")
             confirm = getpass.getpass("Confirm admin password: ")
             if not password or password != confirm:
-                click.echo("Passwords are empty or do not match.")
+                click.echo("Error: Passwords are empty or do not match.")
                 return
 
             pw_hash = generate_password_hash(password)
@@ -81,7 +85,7 @@ def login():
     username = (data.get("username") or "").strip()
     password = data.get("password") or ""
     if not username or not password:
-        return jsonify({"error": "Username and password are required."}), 400
+        return jsonify({"Error": "Username and password are required."}), 400
 
     with get_db_conn() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
@@ -92,7 +96,7 @@ def login():
             user = cur.fetchone()
 
     if not user or not check_password_hash(user["password_hash"], password):
-        return jsonify({"error": "Invalid username or password."}), 401
+        return jsonify({"Error": "Invalid username or password."}), 401
 
     session.clear()
     session["user_id"] = user["id"]
@@ -118,9 +122,9 @@ def me():
 def list_users():
     user = current_user()
     if not user:
-        return jsonify({"error": "Authentication required."}), 401
+        return jsonify({"Error": "Authentication required. Access Denied"}), 401
     if user["role"] != "admin":
-        return jsonify({"error": "Admin privileges required."}), 403
+        return jsonify({"Error": "Admin privileges required. Access Denied"}), 403
 
     with get_db_conn() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
@@ -133,15 +137,15 @@ def list_users():
 def create_regular_user():
     user = current_user()
     if not user:
-        return jsonify({"error": "Authentication required."}), 401
+        return jsonify({"Error": "Authentication required. Access Denied"}), 401
     if user["role"] != "admin":
-        return jsonify({"error": "Only admin can create regular user accounts."}), 403
+        return jsonify({"Error": "Only admin can create regular user accounts."}), 403
 
     data = request.get_json(silent=True) or {}
     username = (data.get("username") or "").strip()
     password = data.get("password") or ""
     if not username or not password:
-        return jsonify({"error": "Username and password are required."}), 400
+        return jsonify({"error": "Username and password are required. Access Denied"}), 400
 
     pw_hash = generate_password_hash(password)
     try:
@@ -166,9 +170,9 @@ def create_regular_user():
 def delete_regular_user(user_id):
     user = current_user()
     if not user:
-        return jsonify({"error": "Authentication required."}), 401
+        return jsonify({"Error": "Authentication required."}), 401
     if user["role"] != "admin":
-        return jsonify({"error": "Only admin can delete user accounts."}), 403
+        return jsonify({"Error": "Only admin can delete user accounts."}), 403
 
     with get_db_conn() as conn:
         with conn.cursor(cursor_factory=RealDictCursor) as cur:
@@ -176,7 +180,7 @@ def delete_regular_user(user_id):
             deleted = cur.fetchone()
 
     if not deleted:
-        return jsonify({"error": "Regular user not found."}), 404
+        return jsonify({"Error": "Regular user not found."}), 404
     return jsonify({"deleted": deleted}), 200
 
 
@@ -205,7 +209,7 @@ def list_quizzes():
 def generate_quiz():
     user = current_user()
     if not user:
-        return jsonify({"error": "Authentication required."}), 401
+        return jsonify({"Error": "Authentication required."}), 401
 
     payload = request.get_json(silent=True) or {}
     lesson = (payload.get("lesson") or payload.get("topic") or "Computer Science").strip()
