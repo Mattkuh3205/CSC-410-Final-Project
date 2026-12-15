@@ -1,3 +1,4 @@
+#research was needed to help create and learn gunicorn. I utilized AI to help with the learning process
 [Unit]
 Description=Practice Quiz Builder Gunicorn Service
 After=network.target
