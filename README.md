@@ -43,14 +43,56 @@ Model Deployment, and congfiguration/setup Instructions
 • Instructions to deploy the model, configure the application, set up the initial admin account
 (include the exact command), and run the workflow. Identify required settings using placeholders for secrets. Include steps for shutting down any resources that incur charges.
 
+
+
 vLLM Deployment: connect to the vLLM-Server (172.31.10.205) and initialize the server, and start hosting the vLLM on port 8000. It specifically hosts QWEN-2.5
 
 For security and access, ensure the vLLM-SG only allows inbound traffic on its port from the web app server. Finally, confirm everythings connected together from web app server
 
 Configuration application: install the various python dependencies through venv (virtual environment) and setup the environment without private credentials. Use below:
 env
+
   FLASK_APP=app.py
-  SECRET_KEY=<YOUR_SECRET_KEY>
+  SECRET_KEY=<YOUR_SECRET_KEY> --SECRET PLACE HOLDER
   DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@172.31.2.60:5432/<DB_NAME>
   VLLM_BASE_URL=[http://172.31.10.205:8000/v1](http://172.31.10.205:8000/v1)
   VLLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct
+
+
+Initial Admin account setup + workflow run
+--
+To setup the admin account initially, connect to web app server and get into the app directory and virtual environment, and run this command:
+ssh -o ServerAliveInterval=30 -i CSC-410-Final-Project-Key.pem ubuntu@3.147.103.64
+cd /opt/quiz-app
+source venv/bin/activate
+set -a && source .env && set +a
+flask create-admin
+
+Users can then create an admin role, which is saved in the database. Users can then enter their credentials as admin in the web app.
+
+Workflow Instructions
+--
+Sign in as an admin and create a regular account
+
+In a different browser, sign as the newly created account and create/save a result from the model, and log out
+
+Log back in as the regular user, and ensure that the chat results are still saved. 
+
+Ensure that regular users do not have admin roles, check on each newly created account. Log in as admin, create a couple of accounts, then log out. Log into those new accounts in separate sessions, and ensure that no admin roles are available, and create and save chat logs. 
+
+If a user would attempt to create new accounts as an admin through the developer pane, they would be met with a 403 error. This is to confirm that regular users can't "hack" your website and have the same privileges as the admin. Go to then delete that user, and ensure that their login info fails each time. 
+
+vLLM Trace: This can be done in two ways. The simplest is just to put in a chat request and time how long is took. For example, mine took around 76 seconds. 
+A formal way of doing this is send a post request from the web app server to vLLM, and the result from this was around 30 seconds
+
+
+Shutdown steps
+--
+In the EC2 console, for shutdown of this deployment, after the project is graded, go into AWS EC2 and Security groups, and terminate each instance/SG in order to stop charges, and confirm that each is terminated.
+
+Design decisions
+--
+For this project, one of the design decisions I decided to choose was not to use a custom VPC for this project. I have been able to work with custom VPC's before, and they are frustrating to setup and get working properly. Additionally, the choice of not using custom VPC's and having 3 separate instances creates an easy way to manage each security group and connections. Instead, I went with the default VPC for this project.
+
+AI Tool disclosure
+--
