@@ -33,12 +33,7 @@ Capability provided: Separates traffic from front end to the public internet, wh
 
 What a user would lose/difficult to provide locally without web services: open access to every port, exposes backend, causes security issues.
 
+Architecture diagram
+----
 
-# Practice quiz builder. 
-Main project idea
-
-A user uploads a lesson from a computer science class. 
-
-The model drafts practice questions with an answer and a supporting passage for each. 
-
-The user reviews the questions and saves a quiz for a future session.
+<img width="5712" height="4284" alt="IMG_4523" src="https://github.com/user-attachments/assets/638f9a32-47df-4bf4-981a-2f29430e0b4a" />
