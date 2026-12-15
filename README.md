@@ -37,3 +37,7 @@ Architecture diagram
 ----
 
 <img width="5712" height="4284" alt="IMG_4523" src="https://github.com/user-attachments/assets/638f9a32-47df-4bf4-981a-2f29430e0b4a" />
+
+Runbook
+----
+
