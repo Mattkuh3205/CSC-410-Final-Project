@@ -36,7 +36,7 @@ What a user would lose/difficult to provide locally without web services: open a
 Architecture diagram
 ----
 
-<img width="5712" height="4284" alt="IMG_4523" src="https://github.com/user-attachments/assets/638f9a32-47df-4bf4-981a-2f29430e0b4a" />
+<img width="807" height="753" alt="image" src="https://github.com/user-attachments/assets/eccc3037-cf6a-400d-aa4e-e1ac0bdb5b25" />
 
 Runbook
 ----
