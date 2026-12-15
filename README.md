@@ -38,6 +38,19 @@ Architecture diagram
 
 <img width="807" height="753" alt="image" src="https://github.com/user-attachments/assets/eccc3037-cf6a-400d-aa4e-e1ac0bdb5b25" />
 
-Runbook
+Model Deployment, and congfiguration/setup Instructions
 ----
+• Instructions to deploy the model, configure the application, set up the initial admin account
+(include the exact command), and run the workflow. Identify required settings using placeholders for secrets. Include steps for shutting down any resources that incur charges.
 
+vLLM Deployment: connect to the vLLM-Server (172.31.10.205) and initialize the server, and start hosting the vLLM on port 8000. It specifically hosts QWEN-2.5
+
+For security and access, ensure the vLLM-SG only allows inbound traffic on its port from the web app server. Finally, confirm everythings connected together from web app server
+
+Configuration application: install the various python dependencies through venv (virtual environment) and setup the environment without private credentials. Use below:
+env
+  FLASK_APP=app.py
+  SECRET_KEY=<YOUR_SECRET_KEY>
+  DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@172.31.2.60:5432/<DB_NAME>
+  VLLM_BASE_URL=[http://172.31.10.205:8000/v1](http://172.31.10.205:8000/v1)
+  VLLM_MODEL=Qwen/Qwen2.5-0.5B-Instruct
